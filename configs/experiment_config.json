@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "runs": 3,
+  "slither_timeout_sec": 30,
+  "mythril_timeout_sec": 120,
+  "dataset_url": "https://github.com/smartbugs/smartbugs-curated.git",
+  "total_contracts_raw": 143,
+  "total_contracts_clean": 141
+}

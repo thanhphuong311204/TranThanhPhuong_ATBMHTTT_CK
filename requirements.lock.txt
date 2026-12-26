@@ -1,0 +1,6 @@
+slither-analyzer==0.10.2
+mythril==0.24.7
+solc-select==1.0.4
+numpy==1.26.4
+pytest==8.0.0
+matplotlib==3.8.3

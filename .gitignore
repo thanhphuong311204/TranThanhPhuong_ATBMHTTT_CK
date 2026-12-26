@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/raw/
+outputs/*.json
+outputs/*.log
+.env
+*.key
+*.pem

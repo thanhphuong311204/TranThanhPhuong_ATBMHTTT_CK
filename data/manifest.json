@@ -1,0 +1,8 @@
+{
+  "dataset": "smartbugs-curated",
+  "source_url": "https://github.com/smartbugs/smartbugs-curated.git",
+  "download_date": "2026-12-26",
+  "license": "Apache-2.0",
+  "total_contracts_raw": 143,
+  "total_contracts_clean": 141
+}

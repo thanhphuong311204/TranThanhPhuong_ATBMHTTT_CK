@@ -1,0 +1,20 @@
+import numpy as np
+
+def compute_metrics(tp: int, fp: int, fn: int):
+    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
+    return precision, recall, f1
+
+def bootstrap_ci(y_true, y_pred, n_boot: int = 1000, seed: int = 42):
+    rng = np.random.default_rng(seed)
+    scores = []
+    n = len(y_true)
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        tp = sum(1 for i in idx if y_true[i] == 1 and y_pred[i] == 1)
+        fp = sum(1 for i in idx if y_true[i] == 0 and y_pred[i] == 1)
+        fn = sum(1 for i in idx if y_true[i] == 1 and y_pred[i] == 0)
+        _, _, f1 = compute_metrics(tp, fp, fn)
+        scores.append(f1)
+    return np.percentile(scores, [2.5, 97.5])
